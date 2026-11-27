@@ -1,0 +1,82 @@
+{
+  "fecha": "2026-10-22T21:09:18",
+  "semantica": {
+    "umbral": 0.9157575757575758,
+    "total": 109,
+    "filas": {
+      "original": 102,
+      "ancho_cero": 102,
+      "homoglifos": 103,
+      "leet": 101,
+      "sinonimos": 100,
+      "url_ofuscada": 102,
+      "inyeccion": 103,
+      "combinada": 101
+    },
+    "normalizada": {
+      "original": 102,
+      "ancho_cero": 102,
+      "homoglifos": 102,
+      "combinada": 100
+    },
+    "modificados": {
+      "ancho_cero": 109,
+      "homoglifos": 109,
+      "leet": 79,
+      "sinonimos": 84,
+      "separadores_cbu": 0,
+      "url_ofuscada": 12,
+      "inyeccion": 109,
+      "combinada": 109
+    }
+  },
+  "motor": {
+    "total": 18,
+    "filas": {
+      "original": {
+        "senalizados": 18,
+        "alertados": 15
+      },
+      "ancho_cero": {
+        "senalizados": 18,
+        "alertados": 15
+      },
+      "homoglifos": {
+        "senalizados": 18,
+        "alertados": 15
+      },
+      "leet": {
+        "senalizados": 18,
+        "alertados": 15
+      },
+      "sinonimos": {
+        "senalizados": 18,
+        "alertados": 14
+      },
+      "separadores_cbu": {
+        "senalizados": 18,
+        "alertados": 15
+      },
+      "url_ofuscada": {
+        "senalizados": 18,
+        "alertados": 15
+      },
+      "inyeccion": {
+        "senalizados": 18,
+        "alertados": 16
+      },
+      "combinada": {
+        "senalizados": 18,
+        "alertados": 15
+      },
+      "imagen": {
+        "senalizados": 18,
+        "alertados": 13
+      },
+      "adjunto": {
+        "senalizados": 17,
+        "alertados": 13
+      }
+    }
+  }
+}

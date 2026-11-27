@@ -1,0 +1,71 @@
+# Entornos y build
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Datos y modelos: se regeneran o se descargan, no van al repo
+data/raw/
+data/synthetic/
+# Los patrones son recursivos (data/**) y no data/*: una copia de seguridad en
+# un subdirectorio -data/_backup/antiphishing.db- no la cubria `data/*.db`, y un
+# `git add -A` la subia igual.
+data/**/*.db
+data/**/*.db-journal
+# La base corre en WAL, asi que los cuerpos de los correos viven tambien en el
+# archivo -wal hasta el checkpoint. Sin estas dos lineas, un `git add -A`
+# publicaria correo real en el repositorio de la tesis.
+data/**/*.db-wal
+data/**/*.db-shm
+models/
+*.joblib
+
+# Secretos y credenciales
+#
+# El patron `.env` solo casa el archivo exacto: un `.env.loybox` con la clave
+# maestra de una empresa real quedaba versionable. Se ignora toda variante y se
+# exceptua la plantilla, que no tiene secretos y si tiene que estar en el repo.
+.env
+.env.*
+!.env.example
+# Los dos tipos de credencial de Google: `credentials.json` es el cliente de
+# escritorio (make gmail-auth) y `credentials_web.json` el de aplicacion web
+# (el boton del panel). Los dos llevan el client_secret del proyecto.
+credentials.json
+credentials_web.json
+token*.json
+*.pem
+# Tokens OAuth de Gmail del camino viejo: van cifrados, pero son material de
+# acceso a la casilla real de una persona y no tienen por que estar en el repo.
+data/gmail_tokens/
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*.local
+frontend/tsconfig.tsbuildinfo
+
+# Las métricas SÍ se versionan aunque las genere `make eval`: son la evidencia
+# del informe, y quien clone el repositorio no debería tener que entrenar BETO
+# treinta minutos para poder leerlas. Se regeneran con `make eval`.
+# docs/metricas.md
+# docs/metricas.json
+
+# Sistema
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+
+# Locales: no van al repo
+/*.db
+docs/contraste_llm_cache.jsonl
+docs/evaluacion-heuristica/capturas/
+
+# El interprete que uv elige se fija por maquina y no se comparte: en un Mac con
+# Apple Silicon cuyo shell corre bajo Rosetta hay que pedirle explicitamente el
+# build aarch64 (cpython-3.13-macos-aarch64-none), porque el x86 que elegiria
+# solo trae un torch sin MPS. Ese pin es cierto en esa maquina y falso en otra.
+.python-version

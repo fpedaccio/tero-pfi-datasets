@@ -1,0 +1,35 @@
+<!-- Estructura representativa del panel de lectura de Outlook en la Web, con
+     datos inventados. NO es una captura de un Outlook real: reproduce el patron
+     conocido (clases ofuscadas que el parser ignora a proposito, cuerpo con id
+     UniqueMessageBody_N y aria-label, remitente con la direccion en el title,
+     asunto como role="heading" de la conversacion) para fijar el contrato del
+     parser. Dos mensajes del mismo hilo: el primero expandido y el segundo
+     colapsado (sin cuerpo). -->
+<div id="O365_HeaderRightRegion">
+  <button id="O365_MainLink_Me" aria-label="Administrador de cuentas de Carla Bianchi"></button>
+  <div id="mectrl_currentAccount_secondary">carla.bianchi@andina.com.ar</div>
+</div>
+<div id="MainModule">
+  <div role="main" aria-label="Panel de lectura">
+    <div data-app-section="ConversationContainer">
+      <div role="heading" aria-level="2"><span class="JdFsz">Factura del mes de julio</span></div>
+      <div class="aVla3">
+        <div class="wide-content-host">
+          <div class="Lg0rS">
+            <span class="OZZZK" title="marisa.lopez@quimicadelsur.com.ar">Marisa Lopez</span>
+            <div class="UsQ0p">Para: <span title="carla.bianchi@andina.com.ar">Carla Bianchi</span></div>
+            <div data-testid="SentReceivedSavedTime">mié 6/8/2026 9:41</div>
+          </div>
+          <div class="XbIp4" id="UniqueMessageBody_1" aria-label="Cuerpo del mensaje">
+            <div>Hola Carla, te paso la factura de julio como todos los meses.</div>
+            <div>Cualquier cosa me escribis a otra@ejemplo.com.</div>
+          </div>
+        </div>
+      </div>
+      <div class="aVla3 colapsado">
+        <span class="OZZZK" title="carla.bianchi@andina.com.ar">Carla Bianchi</span>
+        <div class="preview">Gracias Marisa, la paso a pagos.</div>
+      </div>
+    </div>
+  </div>
+</div>

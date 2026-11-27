@@ -1,0 +1,42 @@
+<!-- Estructura representativa de la LISTA de mensajes de Outlook en la Web, con
+     datos inventados. Tampoco se calibro contra un Outlook real. Lo que se
+     reproduce es el patron conocido: role="listbox" con filas role="option"
+     que llevan data-convid, el nombre del remitente con la direccion en el
+     title, el asunto con un title igual a su texto, la hora con la fecha
+     completa en el title y el fragmento sin atributos. Un caso por camino:
+
+       fila 1: completa, con data-convid (el caso feliz).
+       fila 2: sin data-convid, sin title en el asunto y con iniciales del
+               avatar -> la clave se deriva y el asunto es la primera linea.
+       fila 3: remitente sin direccion: NO se puede leer.
+       fila 4: encabezado de grupo ("Ayer"): NO es un correo. -->
+<div id="MainModule">
+  <div data-app-section="MessageList">
+    <div role="listbox" aria-label="Lista de mensajes">
+      <div role="option" data-convid="AAQkADconv0001" aria-selected="false">
+        <div class="avatar" aria-hidden="true"><span>ML</span></div>
+        <div class="linea1">
+          <span class="OZZZK" title="marisa.lopez@quimicadelsur.com.ar">Marisa Lopez</span>
+          <span class="hora" title="mié 6/8/2026 9:41">9:41</span>
+        </div>
+        <div class="linea2"><span class="TtcXM" title="Factura del mes de julio">Factura del mes de julio</span></div>
+        <div class="linea3"><span class="Zh4Bp">Hola Carla, te paso la factura de julio como todos los meses.</span></div>
+        <div class="acciones"><button aria-label="Eliminar"><span>Eliminar</span></button></div>
+      </div>
+      <div role="option">
+        <div class="avatar"><span>BN</span></div>
+        <div class="linea1">
+          <span title="avisos@banco-nacion-seguro.com">Banco Nacion</span>
+          <time datetime="2026-08-05T18:02:00">5/8</time>
+        </div>
+        <div class="linea2"><span>Accion requerida: valide su cuenta</span></div>
+        <div class="linea3"><span>Su cuenta sera suspendida si no ingresa hoy.</span></div>
+      </div>
+      <div role="option" data-convid="AAQkADconv0003">
+        <div class="linea1"><span>Proveedor sin direccion</span><span title="lun 3/8/2026 8:00">3/8</span></div>
+        <div class="linea2"><span title="Pedido de cotizacion">Pedido de cotizacion</span></div>
+      </div>
+      <div role="option"><div class="grupo"><span>Ayer</span></div></div>
+    </div>
+  </div>
+</div>

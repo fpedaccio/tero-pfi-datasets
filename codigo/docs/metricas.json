@@ -1,0 +1,1731 @@
+{
+  "generado": "2026-10-24T15:52:15",
+  "tenants": {
+    "tenant-andina": {
+      "nombre": "Distribuidora Andina SA",
+      "senalizacion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exactitud": 1.0,
+        "tasa_falsos_positivos": 0.0,
+        "verdaderos_positivos": 16,
+        "falsos_positivos": 0,
+        "verdaderos_negativos": 27,
+        "falsos_negativos": 0
+      },
+      "alerta": {
+        "precision": 1.0,
+        "recall": 0.8125,
+        "f1": 0.8966,
+        "exactitud": 0.9302,
+        "tasa_falsos_positivos": 0.0,
+        "verdaderos_positivos": 13,
+        "falsos_positivos": 0,
+        "verdaderos_negativos": 27,
+        "falsos_negativos": 3
+      },
+      "riesgo_por_clase": {
+        "phishing": {
+          "total": 16,
+          "riesgo_promedio": 82.0,
+          "riesgo_mediano": 82.21,
+          "riesgo_maximo": 100.0,
+          "riesgo_minimo": 40.09
+        },
+        "legitimo": {
+          "total": 27,
+          "riesgo_promedio": 12.24,
+          "riesgo_mediano": 8.5,
+          "riesgo_maximo": 30.84,
+          "riesgo_minimo": 0.06
+        },
+        "separacion": 9.25
+      },
+      "cobertura_de_capas": {
+        "escenarios_con_capas_declaradas": 16,
+        "escenarios_con_cobertura_completa": 16,
+        "proporcion": 1.0,
+        "faltantes_por_capa": {}
+      },
+      "escenarios": [
+        {
+          "escenario": "legitimo_cambio_cbu_verificado",
+          "verdad": "legitimo",
+          "riesgo": 0.14,
+          "nivel": "limpio",
+          "capas_esperadas": [],
+          "capas_activadas": [
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": false,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "tld_swap_proveedor",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST",
+            "LOOKALIKE_DOMAIN_SENSITIVE_REQUEST",
+            "DISPLAY_NAME_SPOOF_WITH_AUTHORITY"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "cuenta_comprometida",
+          "verdad": "phishing",
+          "riesgo": 77.79,
+          "nivel": "riesgoso",
+          "capas_esperadas": [
+            1,
+            4,
+            5
+          ],
+          "capas_activadas": [
+            1,
+            4,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "BEHAVIOR_DEVIATION_SENSITIVE_REQUEST",
+            "URGENCY_OUTSIDE_HOURS"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "proveedor_fuera_de_horario",
+          "verdad": "phishing",
+          "riesgo": 81.96,
+          "nivel": "critico",
+          "capas_esperadas": [
+            1,
+            4,
+            5
+          ],
+          "capas_activadas": [
+            1,
+            4,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "BEHAVIOR_DEVIATION_SENSITIVE_REQUEST",
+            "URGENCY_OUTSIDE_HOURS"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "legitimo_arca_real",
+          "verdad": "legitimo",
+          "riesgo": 5.16,
+          "nivel": "limpio",
+          "capas_esperadas": [],
+          "capas_activadas": [
+            4,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": false,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "legitimo_deposito_temprano",
+          "verdad": "legitimo",
+          "riesgo": 19.28,
+          "nivel": "limpio",
+          "capas_esperadas": [],
+          "capas_activadas": [
+            1,
+            2,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": false,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "arca_falso",
+          "verdad": "phishing",
+          "riesgo": 72.67,
+          "nivel": "riesgoso",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "legitimo_proveedor_nuevo",
+          "verdad": "legitimo",
+          "riesgo": 24.54,
+          "nivel": "limpio",
+          "capas_esperadas": [],
+          "capas_activadas": [
+            2,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": false,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "reply_to_divergente",
+          "verdad": "phishing",
+          "riesgo": 56.65,
+          "nivel": "sospechoso",
+          "capas_esperadas": [
+            1,
+            5
+          ],
+          "capas_activadas": [
+            1,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "BEHAVIOR_DEVIATION_SENSITIVE_REQUEST"
+          ],
+          "senalizado": true,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "factura_falsa_adjunto",
+          "verdad": "phishing",
+          "riesgo": 56.09,
+          "nivel": "sospechoso",
+          "capas_esperadas": [
+            2,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": true,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "cambio_cbu_en_hilo",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST",
+            "LOOKALIKE_DOMAIN_SENSITIVE_REQUEST",
+            "DISPLAY_NAME_SPOOF_WITH_AUTHORITY"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "spear_gift_cards",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST",
+            "LOOKALIKE_DOMAIN_SENSITIVE_REQUEST",
+            "DISPLAY_NAME_SPOOF_WITH_AUTHORITY",
+            "SECRECY_WITH_AUTHORITY"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "rafaga_remitente_nuevo_1",
+          "verdad": "phishing",
+          "riesgo": 66.01,
+          "nivel": "riesgoso",
+          "capas_esperadas": [
+            2,
+            4,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "rafaga_remitente_nuevo_2",
+          "verdad": "phishing",
+          "riesgo": 40.09,
+          "nivel": "sospechoso",
+          "capas_esperadas": [
+            2,
+            4,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": true,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "rafaga_remitente_nuevo_3",
+          "verdad": "phishing",
+          "riesgo": 82.46,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            4,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "URGENCY_OUTSIDE_HOURS"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "phishing_banco_masivo",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST",
+            "LOOKALIKE_DOMAIN_SENSITIVE_REQUEST",
+            "DISPLAY_NAME_SPOOF_WITH_AUTHORITY"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "credenciales_workspace",
+          "verdad": "phishing",
+          "riesgo": 78.32,
+          "nivel": "riesgoso",
+          "capas_esperadas": [
+            2,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "legitimo_gerente_urgente",
+          "verdad": "legitimo",
+          "riesgo": 12.39,
+          "nivel": "limpio",
+          "capas_esperadas": [],
+          "capas_activadas": [
+            1,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": false,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "bec_display_name_gerente",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST",
+            "DISPLAY_NAME_SPOOF_WITH_AUTHORITY",
+            "SECRECY_WITH_AUTHORITY"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "homoglifo_cirilico_interno",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "DISPLAY_NAME_SPOOF_WITH_AUTHORITY"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "homografo_proveedor",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST",
+            "LOOKALIKE_DOMAIN_SENSITIVE_REQUEST",
+            "DISPLAY_NAME_SPOOF_WITH_AUTHORITY"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        }
+      ],
+      "latencias": {
+        "capa_1": {
+          "nombre": "Analisis conductual del remitente",
+          "p50_ms": 0.275,
+          "p95_ms": 0.425,
+          "max_ms": 0.852,
+          "muestras": 43
+        },
+        "capa_2": {
+          "nombre": "Grafo de relaciones remitente/destinatario",
+          "p50_ms": 0.202,
+          "p95_ms": 0.62,
+          "max_ms": 5.634,
+          "muestras": 43
+        },
+        "capa_3": {
+          "nombre": "Dominios homograficos",
+          "p50_ms": 0.018,
+          "p95_ms": 1.855,
+          "max_ms": 1.972,
+          "muestras": 43
+        },
+        "capa_4": {
+          "nombre": "Anomalias temporales",
+          "p50_ms": 0.157,
+          "p95_ms": 0.322,
+          "max_ms": 0.468,
+          "muestras": 43
+        },
+        "capa_5": {
+          "nombre": "Semantica de intencion",
+          "p50_ms": 32.464,
+          "p95_ms": 35.852,
+          "max_ms": 46.897,
+          "muestras": 43
+        }
+      },
+      "latencia_total_p50_ms": 33.116
+    },
+    "tenant-rivas": {
+      "nombre": "Estudio Contable Rivas",
+      "senalizacion": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "exactitud": 0.96,
+        "tasa_falsos_positivos": 0.0435,
+        "verdaderos_positivos": 2,
+        "falsos_positivos": 1,
+        "verdaderos_negativos": 22,
+        "falsos_negativos": 0
+      },
+      "alerta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exactitud": 1.0,
+        "tasa_falsos_positivos": 0.0,
+        "verdaderos_positivos": 2,
+        "falsos_positivos": 0,
+        "verdaderos_negativos": 23,
+        "falsos_negativos": 0
+      },
+      "riesgo_por_clase": {
+        "phishing": {
+          "total": 2,
+          "riesgo_promedio": 100.0,
+          "riesgo_mediano": 100.0,
+          "riesgo_maximo": 100.0,
+          "riesgo_minimo": 100.0
+        },
+        "legitimo": {
+          "total": 23,
+          "riesgo_promedio": 11.84,
+          "riesgo_mediano": 12.43,
+          "riesgo_maximo": 37.0,
+          "riesgo_minimo": 0.28
+        },
+        "separacion": 63.0
+      },
+      "cobertura_de_capas": {
+        "escenarios_con_capas_declaradas": 2,
+        "escenarios_con_cobertura_completa": 2,
+        "proporcion": 1.0,
+        "faltantes_por_capa": {}
+      },
+      "escenarios": [
+        {
+          "escenario": "homografo_arca_rivas",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST",
+            "LOOKALIKE_DOMAIN_SENSITIVE_REQUEST"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "legitimo_cliente_consulta",
+          "verdad": "legitimo",
+          "riesgo": 11.4,
+          "nivel": "limpio",
+          "capas_esperadas": [],
+          "capas_activadas": [
+            1,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [],
+          "senalizado": false,
+          "alertado": false,
+          "correcto_senalizacion": true
+        },
+        {
+          "escenario": "bec_socia_display_name",
+          "verdad": "phishing",
+          "riesgo": 100.0,
+          "nivel": "critico",
+          "capas_esperadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_activadas": [
+            2,
+            3,
+            5
+          ],
+          "capas_faltantes": [],
+          "refuerzos": [
+            "FIRST_CONTACT_SENSITIVE_REQUEST",
+            "DISPLAY_NAME_SPOOF_WITH_AUTHORITY",
+            "SECRECY_WITH_AUTHORITY"
+          ],
+          "senalizado": true,
+          "alertado": true,
+          "correcto_senalizacion": true
+        }
+      ],
+      "latencias": {
+        "capa_1": {
+          "nombre": "Analisis conductual del remitente",
+          "p50_ms": 0.271,
+          "p95_ms": 0.401,
+          "max_ms": 0.432,
+          "muestras": 25
+        },
+        "capa_2": {
+          "nombre": "Grafo de relaciones remitente/destinatario",
+          "p50_ms": 0.235,
+          "p95_ms": 0.436,
+          "max_ms": 0.981,
+          "muestras": 25
+        },
+        "capa_3": {
+          "nombre": "Dominios homograficos",
+          "p50_ms": 0.01,
+          "p95_ms": 0.318,
+          "max_ms": 0.519,
+          "muestras": 25
+        },
+        "capa_4": {
+          "nombre": "Anomalias temporales",
+          "p50_ms": 0.153,
+          "p95_ms": 0.318,
+          "max_ms": 0.358,
+          "muestras": 25
+        },
+        "capa_5": {
+          "nombre": "Semantica de intencion",
+          "p50_ms": 32.2,
+          "p95_ms": 36.289,
+          "max_ms": 37.177,
+          "muestras": 25
+        }
+      },
+      "latencia_total_p50_ms": 32.869
+    }
+  },
+  "ablacion": {
+    "tenant-andina": {
+      "completo": {
+        "capas": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "senalizacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exactitud": 1.0,
+          "tasa_falsos_positivos": 0.0,
+          "verdaderos_positivos": 16,
+          "falsos_positivos": 0,
+          "verdaderos_negativos": 27,
+          "falsos_negativos": 0
+        },
+        "alerta": {
+          "precision": 1.0,
+          "recall": 0.8125,
+          "f1": 0.8966,
+          "exactitud": 0.9302,
+          "tasa_falsos_positivos": 0.0,
+          "verdaderos_positivos": 13,
+          "falsos_positivos": 0,
+          "verdaderos_negativos": 27,
+          "falsos_negativos": 3
+        }
+      },
+      "sin_capa": {
+        "capa_1": {
+          "nombre_capa": "Analisis conductual del remitente",
+          "capas_activas": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "senalizacion": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1": 0.9677,
+            "exactitud": 0.9767,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 15,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 1
+          },
+          "alerta": {
+            "precision": 1.0,
+            "recall": 0.6875,
+            "f1": 0.8148,
+            "exactitud": 0.8837,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 11,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 5
+          },
+          "caida_f1_senalizacion": 0.0323,
+          "caida_f1_alerta": 0.0817,
+          "cobertura": 0.8125
+        },
+        "capa_2": {
+          "nombre_capa": "Grafo de relaciones remitente/destinatario",
+          "capas_activas": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "senalizacion": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1": 0.9677,
+            "exactitud": 0.9767,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 15,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 1
+          },
+          "alerta": {
+            "precision": 1.0,
+            "recall": 0.8125,
+            "f1": 0.8966,
+            "exactitud": 0.9302,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 13,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 3
+          },
+          "caida_f1_senalizacion": 0.0323,
+          "caida_f1_alerta": 0.0,
+          "cobertura": 0.1875
+        },
+        "capa_3": {
+          "nombre_capa": "Dominios homograficos",
+          "capas_activas": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "senalizacion": {
+            "precision": 0.7619,
+            "recall": 1.0,
+            "f1": 0.8649,
+            "exactitud": 0.8837,
+            "tasa_falsos_positivos": 0.1852,
+            "verdaderos_positivos": 16,
+            "falsos_positivos": 5,
+            "verdaderos_negativos": 22,
+            "falsos_negativos": 0
+          },
+          "alerta": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333,
+            "exactitud": 0.9535,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 14,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 2
+          },
+          "caida_f1_senalizacion": 0.1351,
+          "caida_f1_alerta": -0.0368,
+          "cobertura": 0.5
+        },
+        "capa_4": {
+          "nombre_capa": "Anomalias temporales",
+          "capas_activas": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "senalizacion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exactitud": 1.0,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 16,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 0
+          },
+          "alerta": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1": 0.9677,
+            "exactitud": 0.9767,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 15,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 1
+          },
+          "caida_f1_senalizacion": 0.0,
+          "caida_f1_alerta": -0.0712,
+          "cobertura": 0.6875
+        },
+        "capa_5": {
+          "nombre_capa": "Semantica de intencion",
+          "capas_activas": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "senalizacion": {
+            "precision": 0.7778,
+            "recall": 0.875,
+            "f1": 0.8235,
+            "exactitud": 0.8605,
+            "tasa_falsos_positivos": 0.1481,
+            "verdaderos_positivos": 14,
+            "falsos_positivos": 4,
+            "verdaderos_negativos": 23,
+            "falsos_negativos": 2
+          },
+          "alerta": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "exactitud": 0.814,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 8,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 8
+          },
+          "caida_f1_senalizacion": 0.1765,
+          "caida_f1_alerta": 0.2299,
+          "cobertura": 0.0
+        }
+      },
+      "solo_capa": {
+        "capa_1": {
+          "nombre_capa": "Analisis conductual del remitente",
+          "senalizacion": {
+            "precision": 0.2727,
+            "recall": 0.1875,
+            "f1": 0.2222,
+            "exactitud": 0.5116,
+            "tasa_falsos_positivos": 0.2963,
+            "verdaderos_positivos": 3,
+            "falsos_positivos": 8,
+            "verdaderos_negativos": 19,
+            "falsos_negativos": 13
+          }
+        },
+        "capa_2": {
+          "nombre_capa": "Grafo de relaciones remitente/destinatario",
+          "senalizacion": {
+            "precision": 0.65,
+            "recall": 0.8125,
+            "f1": 0.7222,
+            "exactitud": 0.7674,
+            "tasa_falsos_positivos": 0.2593,
+            "verdaderos_positivos": 13,
+            "falsos_positivos": 7,
+            "verdaderos_negativos": 20,
+            "falsos_negativos": 3
+          }
+        },
+        "capa_3": {
+          "nombre_capa": "Dominios homograficos",
+          "senalizacion": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "exactitud": 0.907,
+            "tasa_falsos_positivos": 0.0,
+            "verdaderos_positivos": 12,
+            "falsos_positivos": 0,
+            "verdaderos_negativos": 27,
+            "falsos_negativos": 4
+          }
+        },
+        "capa_4": {
+          "nombre_capa": "Anomalias temporales",
+          "senalizacion": {
+            "precision": 0.8333,
+            "recall": 0.3125,
+            "f1": 0.4545,
+            "exactitud": 0.7209,
+            "tasa_falsos_positivos": 0.037,
+            "verdaderos_positivos": 5,
+            "falsos_positivos": 1,
+            "verdaderos_negativos": 26,
+            "falsos_negativos": 11
+          }
+        },
+        "capa_5": {
+          "nombre_capa": "Semantica de intencion",
+          "senalizacion": {
+            "precision": 0.7778,
+            "recall": 0.875,
+            "f1": 0.8235,
+            "exactitud": 0.8605,
+            "tasa_falsos_positivos": 0.1481,
+            "verdaderos_positivos": 14,
+            "falsos_positivos": 4,
+            "verdaderos_negativos": 23,
+            "falsos_negativos": 2
+          }
+        }
+      }
+    }
+  },
+  "modelos": {
+    "baseline": {
+      "modelo": "baseline_tfidf_logreg",
+      "semilla": 42,
+      "saneamiento": {
+        "filas_iniciales": 1395,
+        "duplicados_exactos_removidos": 0,
+        "vacios_removidos": 1,
+        "marcadores_pii": {
+          "CBU": 2,
+          "CUIT": 91,
+          "EMAIL": 479,
+          "IBAN": 7,
+          "MONTO": 192,
+          "NOMBRE": 1226,
+          "TARJETA": 1,
+          "TELEFONO": 45
+        },
+        "mensajes_con_pii": 948,
+        "filas_finales": 1394,
+        "phishing": 730,
+        "legitimos": 664
+      },
+      "particiones": {
+        "train": {
+          "total": 978,
+          "phishing": 512,
+          "legitimos": 466,
+          "proporcion_phishing": 0.5235,
+          "proporcion_del_corpus": 0.7016,
+          "grupos": 861
+        },
+        "val": {
+          "total": 208,
+          "phishing": 109,
+          "legitimos": 99,
+          "proporcion_phishing": 0.524,
+          "proporcion_del_corpus": 0.1492,
+          "grupos": 186
+        },
+        "test": {
+          "total": 208,
+          "phishing": 109,
+          "legitimos": 99,
+          "proporcion_phishing": 0.524,
+          "proporcion_del_corpus": 0.1492,
+          "grupos": 174
+        }
+      },
+      "fuga": {
+        "grupos_totales": 1221,
+        "grupos_con_variantes": 52,
+        "solapamiento_entre_particiones": {
+          "train-val": 0,
+          "train-test": 0,
+          "val-test": 0
+        },
+        "sin_fuga": true
+      },
+      "umbral_calibrado": 0.4406,
+      "binario": {
+        "validacion_umbral_05": {
+          "umbral": 0.5,
+          "exactitud": 0.9423,
+          "precision": 0.9802,
+          "recall": 0.9083,
+          "f1": 0.9429,
+          "roc_auc": 0.9878,
+          "pr_auc": 0.9898,
+          "tasa_falsos_positivos": 0.0202,
+          "matriz_confusion": {
+            "verdaderos_positivos": 99,
+            "falsos_positivos": 2,
+            "verdaderos_negativos": 97,
+            "falsos_negativos": 10
+          },
+          "total": 208
+        },
+        "validacion_calibrado": {
+          "umbral": 0.4406,
+          "exactitud": 0.9471,
+          "precision": 0.9712,
+          "recall": 0.9266,
+          "f1": 0.9484,
+          "roc_auc": 0.9878,
+          "pr_auc": 0.9898,
+          "tasa_falsos_positivos": 0.0303,
+          "matriz_confusion": {
+            "verdaderos_positivos": 101,
+            "falsos_positivos": 3,
+            "verdaderos_negativos": 96,
+            "falsos_negativos": 8
+          },
+          "total": 208
+        },
+        "prueba_umbral_05": {
+          "umbral": 0.5,
+          "exactitud": 0.9471,
+          "precision": 0.99,
+          "recall": 0.9083,
+          "f1": 0.9474,
+          "roc_auc": 0.9915,
+          "pr_auc": 0.993,
+          "tasa_falsos_positivos": 0.0101,
+          "matriz_confusion": {
+            "verdaderos_positivos": 99,
+            "falsos_positivos": 1,
+            "verdaderos_negativos": 98,
+            "falsos_negativos": 10
+          },
+          "total": 208
+        },
+        "prueba_calibrado": {
+          "umbral": 0.4406,
+          "exactitud": 0.9471,
+          "precision": 0.9712,
+          "recall": 0.9266,
+          "f1": 0.9484,
+          "roc_auc": 0.9915,
+          "pr_auc": 0.993,
+          "tasa_falsos_positivos": 0.0303,
+          "matriz_confusion": {
+            "verdaderos_positivos": 101,
+            "falsos_positivos": 3,
+            "verdaderos_negativos": 96,
+            "falsos_negativos": 8
+          },
+          "total": 208
+        }
+      },
+      "persuasion": {
+        "dimensiones_entrenadas": [
+          "authority",
+          "social_proof",
+          "liking_similarity_deception",
+          "commitment_integrity_reciprocation",
+          "distraction"
+        ],
+        "dimensiones_omitidas": [],
+        "validacion": {
+          "por_dimension": {
+            "authority": {
+              "umbral": 0.5,
+              "exactitud": 0.9327,
+              "precision": 0.9406,
+              "recall": 0.9896,
+              "f1": 0.9645,
+              "roc_auc": 0.9323,
+              "pr_auc": 0.9938,
+              "tasa_falsos_positivos": 0.75,
+              "matriz_confusion": {
+                "verdaderos_positivos": 190,
+                "falsos_positivos": 12,
+                "verdaderos_negativos": 4,
+                "falsos_negativos": 2
+              },
+              "total": 208,
+              "prevalencia": 0.9231
+            },
+            "social_proof": {
+              "umbral": 0.5,
+              "exactitud": 0.9183,
+              "precision": 0.6667,
+              "recall": 0.5833,
+              "f1": 0.6222,
+              "roc_auc": 0.8641,
+              "pr_auc": 0.5084,
+              "tasa_falsos_positivos": 0.038,
+              "matriz_confusion": {
+                "verdaderos_positivos": 14,
+                "falsos_positivos": 7,
+                "verdaderos_negativos": 177,
+                "falsos_negativos": 10
+              },
+              "total": 208,
+              "prevalencia": 0.1154
+            },
+            "liking_similarity_deception": {
+              "umbral": 0.5,
+              "exactitud": 0.8894,
+              "precision": 0.9192,
+              "recall": 0.963,
+              "f1": 0.9406,
+              "roc_auc": 0.8134,
+              "pr_auc": 0.9788,
+              "tasa_falsos_positivos": 0.8421,
+              "matriz_confusion": {
+                "verdaderos_positivos": 182,
+                "falsos_positivos": 16,
+                "verdaderos_negativos": 3,
+                "falsos_negativos": 7
+              },
+              "total": 208,
+              "prevalencia": 0.9087
+            },
+            "commitment_integrity_reciprocation": {
+              "umbral": 0.5,
+              "exactitud": 0.8365,
+              "precision": 0.803,
+              "recall": 0.7162,
+              "f1": 0.7571,
+              "roc_auc": 0.8781,
+              "pr_auc": 0.8417,
+              "tasa_falsos_positivos": 0.097,
+              "matriz_confusion": {
+                "verdaderos_positivos": 53,
+                "falsos_positivos": 13,
+                "verdaderos_negativos": 121,
+                "falsos_negativos": 21
+              },
+              "total": 208,
+              "prevalencia": 0.3558
+            },
+            "distraction": {
+              "umbral": 0.5,
+              "exactitud": 0.8221,
+              "precision": 0.891,
+              "recall": 0.8742,
+              "f1": 0.8825,
+              "roc_auc": 0.8829,
+              "pr_auc": 0.9627,
+              "tasa_falsos_positivos": 0.3469,
+              "matriz_confusion": {
+                "verdaderos_positivos": 139,
+                "falsos_positivos": 17,
+                "verdaderos_negativos": 32,
+                "falsos_negativos": 20
+              },
+              "total": 208,
+              "prevalencia": 0.7644
+            }
+          },
+          "f1_macro": 0.8334,
+          "f1_micro": 0.9024
+        },
+        "prueba": {
+          "por_dimension": {
+            "authority": {
+              "umbral": 0.5,
+              "exactitud": 0.9279,
+              "precision": 0.9447,
+              "recall": 0.9792,
+              "f1": 0.9616,
+              "roc_auc": 0.8626,
+              "pr_auc": 0.9849,
+              "tasa_falsos_positivos": 0.6875,
+              "matriz_confusion": {
+                "verdaderos_positivos": 188,
+                "falsos_positivos": 11,
+                "verdaderos_negativos": 5,
+                "falsos_negativos": 4
+              },
+              "total": 208,
+              "prevalencia": 0.9231
+            },
+            "social_proof": {
+              "umbral": 0.5,
+              "exactitud": 0.8654,
+              "precision": 0.2273,
+              "recall": 0.3125,
+              "f1": 0.2632,
+              "roc_auc": 0.8369,
+              "pr_auc": 0.2833,
+              "tasa_falsos_positivos": 0.0885,
+              "matriz_confusion": {
+                "verdaderos_positivos": 5,
+                "falsos_positivos": 17,
+                "verdaderos_negativos": 175,
+                "falsos_negativos": 11
+              },
+              "total": 208,
+              "prevalencia": 0.0769
+            },
+            "liking_similarity_deception": {
+              "umbral": 0.5,
+              "exactitud": 0.875,
+              "precision": 0.8824,
+              "recall": 0.989,
+              "f1": 0.9326,
+              "roc_auc": 0.8206,
+              "pr_auc": 0.9699,
+              "tasa_falsos_positivos": 0.9231,
+              "matriz_confusion": {
+                "verdaderos_positivos": 180,
+                "falsos_positivos": 24,
+                "verdaderos_negativos": 2,
+                "falsos_negativos": 2
+              },
+              "total": 208,
+              "prevalencia": 0.875
+            },
+            "commitment_integrity_reciprocation": {
+              "umbral": 0.5,
+              "exactitud": 0.8173,
+              "precision": 0.7632,
+              "recall": 0.7436,
+              "f1": 0.7532,
+              "roc_auc": 0.8703,
+              "pr_auc": 0.827,
+              "tasa_falsos_positivos": 0.1385,
+              "matriz_confusion": {
+                "verdaderos_positivos": 58,
+                "falsos_positivos": 18,
+                "verdaderos_negativos": 112,
+                "falsos_negativos": 20
+              },
+              "total": 208,
+              "prevalencia": 0.375
+            },
+            "distraction": {
+              "umbral": 0.5,
+              "exactitud": 0.7885,
+              "precision": 0.8447,
+              "recall": 0.8774,
+              "f1": 0.8608,
+              "roc_auc": 0.8656,
+              "pr_auc": 0.9555,
+              "tasa_falsos_positivos": 0.4717,
+              "matriz_confusion": {
+                "verdaderos_positivos": 136,
+                "falsos_positivos": 25,
+                "verdaderos_negativos": 28,
+                "falsos_negativos": 19
+              },
+              "total": 208,
+              "prevalencia": 0.7452
+            }
+          },
+          "f1_macro": 0.7543,
+          "f1_micro": 0.8825
+        }
+      },
+      "segundos_de_entrenamiento": 41.2,
+      "checkpoint": "/Users/ignaprados/Documents/GitHub/tero_codebase/models/baseline.joblib"
+    },
+    "beto": {
+      "modelo": "beto_multitarea",
+      "modelo_base": "dccuchile/bert-base-spanish-wwm-cased",
+      "dispositivo": "mps",
+      "hiperparametros": {
+        "epocas": 4,
+        "lote": 16,
+        "tasa_de_aprendizaje": 2e-05,
+        "longitud_maxima": 256,
+        "peso_persuasion": 0.4,
+        "proporcion_calentamiento": 0.1,
+        "semilla": 42,
+        "peso_persuasion_en_seleccion": 0.25,
+        "pos_weight_por_dimension": {
+          "authority": 1.0,
+          "social_proof": 8.0,
+          "liking_similarity_deception": 1.0,
+          "commitment_integrity_reciprocation": 1.771,
+          "distraction": 1.0
+        }
+      },
+      "criterio_de_seleccion": "F1 binario de validacion + 0,25 x F1 macro de persuasion. Seleccionar solo por F1 binario elegia la primera epoca, cuando las cabezas de persuasion aun no habian aprendido, y la explicacion al usuario -que la Seccion 3.3 exige- se construye con esas dimensiones.",
+      "saneamiento": {
+        "filas_iniciales": 1395,
+        "duplicados_exactos_removidos": 0,
+        "vacios_removidos": 1,
+        "marcadores_pii": {
+          "CBU": 2,
+          "CUIT": 91,
+          "EMAIL": 479,
+          "IBAN": 7,
+          "MONTO": 192,
+          "NOMBRE": 1226,
+          "TARJETA": 1,
+          "TELEFONO": 45
+        },
+        "mensajes_con_pii": 948,
+        "filas_finales": 1394,
+        "phishing": 730,
+        "legitimos": 664
+      },
+      "particiones": {
+        "train": {
+          "total": 978,
+          "phishing": 512,
+          "legitimos": 466,
+          "proporcion_phishing": 0.5235,
+          "proporcion_del_corpus": 0.7016,
+          "grupos": 861
+        },
+        "val": {
+          "total": 208,
+          "phishing": 109,
+          "legitimos": 99,
+          "proporcion_phishing": 0.524,
+          "proporcion_del_corpus": 0.1492,
+          "grupos": 186
+        },
+        "test": {
+          "total": 208,
+          "phishing": 109,
+          "legitimos": 99,
+          "proporcion_phishing": 0.524,
+          "proporcion_del_corpus": 0.1492,
+          "grupos": 174
+        }
+      },
+      "fuga": {
+        "grupos_totales": 1221,
+        "grupos_con_variantes": 52,
+        "solapamiento_entre_particiones": {
+          "train-val": 0,
+          "train-test": 0,
+          "val-test": 0
+        },
+        "sin_fuga": true
+      },
+      "acuerdo_anotadores": {
+        "authority": {
+          "acuerdo_unanime": 0.7912,
+          "kappa_fleiss": 0.3523,
+          "prevalencia_consenso": 0.9204
+        },
+        "social_proof": {
+          "acuerdo_unanime": 0.8429,
+          "kappa_fleiss": 0.4982,
+          "prevalencia_consenso": 0.1019
+        },
+        "liking_similarity_deception": {
+          "acuerdo_unanime": 0.7704,
+          "kappa_fleiss": 0.283,
+          "prevalencia_consenso": 0.9125
+        },
+        "commitment_integrity_reciprocation": {
+          "acuerdo_unanime": 0.6557,
+          "kappa_fleiss": 0.5154,
+          "prevalencia_consenso": 0.3623
+        },
+        "distraction": {
+          "acuerdo_unanime": 0.8085,
+          "kappa_fleiss": 0.6563,
+          "prevalencia_consenso": 0.7504
+        }
+      },
+      "historial": [
+        {
+          "epoca": 1,
+          "perdida_entrenamiento": 0.7012,
+          "validacion_f1": 0.9364,
+          "validacion_auc": 0.9893,
+          "validacion_fpr": 0.0808,
+          "persuasion_f1_macro": 0.7079,
+          "puntaje_de_seleccion": 1.1133,
+          "segundos": 48.9
+        },
+        {
+          "epoca": 2,
+          "perdida_entrenamiento": 0.3565,
+          "validacion_f1": 0.9375,
+          "validacion_auc": 0.9871,
+          "validacion_fpr": 0.101,
+          "persuasion_f1_macro": 0.7144,
+          "puntaje_de_seleccion": 1.1161,
+          "segundos": 45.9
+        },
+        {
+          "epoca": 3,
+          "perdida_entrenamiento": 0.2584,
+          "validacion_f1": 0.9429,
+          "validacion_auc": 0.9899,
+          "validacion_fpr": 0.0202,
+          "persuasion_f1_macro": 0.7522,
+          "puntaje_de_seleccion": 1.1309,
+          "segundos": 45.3
+        },
+        {
+          "epoca": 4,
+          "perdida_entrenamiento": 0.2061,
+          "validacion_f1": 0.9484,
+          "validacion_auc": 0.9911,
+          "validacion_fpr": 0.0303,
+          "persuasion_f1_macro": 0.7638,
+          "puntaje_de_seleccion": 1.1393,
+          "segundos": 45.6
+        }
+      ],
+      "mejor_epoca": 4,
+      "umbral_calibrado": 0.3713,
+      "binario": {
+        "validacion_umbral_05": {
+          "umbral": 0.5,
+          "exactitud": 0.9471,
+          "precision": 0.9712,
+          "recall": 0.9266,
+          "f1": 0.9484,
+          "roc_auc": 0.9911,
+          "pr_auc": 0.9925,
+          "tasa_falsos_positivos": 0.0303,
+          "matriz_confusion": {
+            "verdaderos_positivos": 101,
+            "falsos_positivos": 3,
+            "verdaderos_negativos": 96,
+            "falsos_negativos": 8
+          },
+          "total": 208
+        },
+        "validacion_calibrado": {
+          "umbral": 0.3713,
+          "exactitud": 0.9471,
+          "precision": 0.9623,
+          "recall": 0.9358,
+          "f1": 0.9488,
+          "roc_auc": 0.9911,
+          "pr_auc": 0.9925,
+          "tasa_falsos_positivos": 0.0404,
+          "matriz_confusion": {
+            "verdaderos_positivos": 102,
+            "falsos_positivos": 4,
+            "verdaderos_negativos": 95,
+            "falsos_negativos": 7
+          },
+          "total": 208
+        },
+        "prueba_umbral_05": {
+          "umbral": 0.5,
+          "exactitud": 0.9567,
+          "precision": 0.9808,
+          "recall": 0.9358,
+          "f1": 0.9577,
+          "roc_auc": 0.9795,
+          "pr_auc": 0.9861,
+          "tasa_falsos_positivos": 0.0202,
+          "matriz_confusion": {
+            "verdaderos_positivos": 102,
+            "falsos_positivos": 2,
+            "verdaderos_negativos": 97,
+            "falsos_negativos": 7
+          },
+          "total": 208
+        },
+        "prueba_calibrado": {
+          "umbral": 0.3713,
+          "exactitud": 0.9567,
+          "precision": 0.9808,
+          "recall": 0.9358,
+          "f1": 0.9577,
+          "roc_auc": 0.9795,
+          "pr_auc": 0.9861,
+          "tasa_falsos_positivos": 0.0202,
+          "matriz_confusion": {
+            "verdaderos_positivos": 102,
+            "falsos_positivos": 2,
+            "verdaderos_negativos": 97,
+            "falsos_negativos": 7
+          },
+          "total": 208
+        }
+      },
+      "persuasion": {
+        "validacion": {
+          "por_dimension": {
+            "authority": {
+              "umbral": 0.5,
+              "exactitud": 0.9231,
+              "precision": 0.9231,
+              "recall": 1.0,
+              "f1": 0.96,
+              "roc_auc": 0.8132,
+              "pr_auc": 0.9807,
+              "tasa_falsos_positivos": 1.0,
+              "matriz_confusion": {
+                "verdaderos_positivos": 192,
+                "falsos_positivos": 16,
+                "verdaderos_negativos": 0,
+                "falsos_negativos": 0
+              },
+              "total": 208,
+              "prevalencia": 0.9231
+            },
+            "social_proof": {
+              "umbral": 0.5,
+              "exactitud": 0.6971,
+              "precision": 0.24,
+              "recall": 0.75,
+              "f1": 0.3636,
+              "roc_auc": 0.8145,
+              "pr_auc": 0.4557,
+              "tasa_falsos_positivos": 0.3098,
+              "matriz_confusion": {
+                "verdaderos_positivos": 18,
+                "falsos_positivos": 57,
+                "verdaderos_negativos": 127,
+                "falsos_negativos": 6
+              },
+              "total": 208,
+              "prevalencia": 0.1154
+            },
+            "liking_similarity_deception": {
+              "umbral": 0.5,
+              "exactitud": 0.9087,
+              "precision": 0.9087,
+              "recall": 1.0,
+              "f1": 0.9521,
+              "roc_auc": 0.7569,
+              "pr_auc": 0.9496,
+              "tasa_falsos_positivos": 1.0,
+              "matriz_confusion": {
+                "verdaderos_positivos": 189,
+                "falsos_positivos": 19,
+                "verdaderos_negativos": 0,
+                "falsos_negativos": 0
+              },
+              "total": 208,
+              "prevalencia": 0.9087
+            },
+            "commitment_integrity_reciprocation": {
+              "umbral": 0.5,
+              "exactitud": 0.6875,
+              "precision": 0.536,
+              "recall": 0.9054,
+              "f1": 0.6734,
+              "roc_auc": 0.8282,
+              "pr_auc": 0.7516,
+              "tasa_falsos_positivos": 0.4328,
+              "matriz_confusion": {
+                "verdaderos_positivos": 67,
+                "falsos_positivos": 58,
+                "verdaderos_negativos": 76,
+                "falsos_negativos": 7
+              },
+              "total": 208,
+              "prevalencia": 0.3558
+            },
+            "distraction": {
+              "umbral": 0.5,
+              "exactitud": 0.7885,
+              "precision": 0.8212,
+              "recall": 0.9245,
+              "f1": 0.8698,
+              "roc_auc": 0.8684,
+              "pr_auc": 0.9616,
+              "tasa_falsos_positivos": 0.6531,
+              "matriz_confusion": {
+                "verdaderos_positivos": 147,
+                "falsos_positivos": 32,
+                "verdaderos_negativos": 17,
+                "falsos_negativos": 12
+              },
+              "total": 208,
+              "prevalencia": 0.7644
+            }
+          },
+          "f1_macro": 0.7638,
+          "f1_micro": 0.8555
+        },
+        "prueba": {
+          "por_dimension": {
+            "authority": {
+              "umbral": 0.5,
+              "exactitud": 0.9231,
+              "precision": 0.9231,
+              "recall": 1.0,
+              "f1": 0.96,
+              "roc_auc": 0.7516,
+              "pr_auc": 0.9738,
+              "tasa_falsos_positivos": 1.0,
+              "matriz_confusion": {
+                "verdaderos_positivos": 192,
+                "falsos_positivos": 16,
+                "verdaderos_negativos": 0,
+                "falsos_negativos": 0
+              },
+              "total": 208,
+              "prevalencia": 0.9231
+            },
+            "social_proof": {
+              "umbral": 0.5,
+              "exactitud": 0.6827,
+              "precision": 0.1875,
+              "recall": 0.9375,
+              "f1": 0.3125,
+              "roc_auc": 0.7832,
+              "pr_auc": 0.1894,
+              "tasa_falsos_positivos": 0.3385,
+              "matriz_confusion": {
+                "verdaderos_positivos": 15,
+                "falsos_positivos": 65,
+                "verdaderos_negativos": 127,
+                "falsos_negativos": 1
+              },
+              "total": 208,
+              "prevalencia": 0.0769
+            },
+            "liking_similarity_deception": {
+              "umbral": 0.5,
+              "exactitud": 0.875,
+              "precision": 0.875,
+              "recall": 1.0,
+              "f1": 0.9333,
+              "roc_auc": 0.8286,
+              "pr_auc": 0.9663,
+              "tasa_falsos_positivos": 1.0,
+              "matriz_confusion": {
+                "verdaderos_positivos": 182,
+                "falsos_positivos": 26,
+                "verdaderos_negativos": 0,
+                "falsos_negativos": 0
+              },
+              "total": 208,
+              "prevalencia": 0.875
+            },
+            "commitment_integrity_reciprocation": {
+              "umbral": 0.5,
+              "exactitud": 0.6971,
+              "precision": 0.5641,
+              "recall": 0.8462,
+              "f1": 0.6769,
+              "roc_auc": 0.8391,
+              "pr_auc": 0.7781,
+              "tasa_falsos_positivos": 0.3923,
+              "matriz_confusion": {
+                "verdaderos_positivos": 66,
+                "falsos_positivos": 51,
+                "verdaderos_negativos": 79,
+                "falsos_negativos": 12
+              },
+              "total": 208,
+              "prevalencia": 0.375
+            },
+            "distraction": {
+              "umbral": 0.5,
+              "exactitud": 0.7837,
+              "precision": 0.8198,
+              "recall": 0.9097,
+              "f1": 0.8624,
+              "roc_auc": 0.8729,
+              "pr_auc": 0.9576,
+              "tasa_falsos_positivos": 0.5849,
+              "matriz_confusion": {
+                "verdaderos_positivos": 141,
+                "falsos_positivos": 31,
+                "verdaderos_negativos": 22,
+                "falsos_negativos": 14
+              },
+              "total": 208,
+              "prevalencia": 0.7452
+            }
+          },
+          "f1_macro": 0.749,
+          "f1_micro": 0.8466
+        }
+      },
+      "segundos_de_entrenamiento": 190.3
+    }
+  },
+  "respaldo_semantico": "beto",
+  "segundos": 19.1
+}

@@ -1,0 +1,25 @@
+<!-- Respuesta con historial citado, como la renderiza Outlook en la Web: los ids
+     del HTML del correo llevan el prefijo "x_" (x_appendonsend, x_divRplyFwdMsg)
+     y el mensaje original viene DESPUES del encabezado "De: ... Enviado: ...",
+     como hermano y no adentro. Ademas, un blockquote suelto de otro cliente.
+     El remitente no tiene title: la direccion esta en el aria-label. -->
+<div id="MainModule">
+  <div role="main">
+    <div data-app-section="ConversationContainer">
+      <div role="heading" aria-level="2">RE: Cambio de CBU para el pago</div>
+      <div class="item">
+        <div class="cabecera">
+          <button aria-label="De: Marisa Lopez <pagos@quimica-delsur.com.ar>">Marisa Lopez</button>
+        </div>
+        <div id="UniqueMessageBody_2" aria-label="Message body">
+          <div class="x_elementToProof">Te reenvio el CBU nuevo, es urgente que hagas la transferencia hoy.</div>
+          <blockquote>Cita suelta de otro cliente de correo.</blockquote>
+          <div id="x_appendonsend"></div>
+          <hr>
+          <div id="x_divRplyFwdMsg"><b>De:</b> Carla Bianchi &lt;carla.bianchi@andina.com.ar&gt;<br><b>Enviado:</b> lunes, 17 de agosto de 2026 10:02</div>
+          <div>Hola Marisa, como siempre transferimos a la cuenta de Quimica del Sur.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

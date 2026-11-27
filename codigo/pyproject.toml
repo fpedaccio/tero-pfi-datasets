@@ -1,0 +1,107 @@
+[project]
+name = "antiphishing"
+version = "0.1.0"
+description = "Plataforma antiphishing con arquitectura de IA multicapa orientada a la privacidad para PyMEs"
+requires-python = ">=3.13"
+authors = [
+    { name = "Facundo Pedaccio" },
+    { name = "Ignacio Prados" },
+]
+
+# Dependencias base: alcanzan para el motor de capas 1-4, la API y el baseline
+# de la capa 5. Deliberadamente NO incluyen torch (~200 MB) para que el setup
+# inicial sea rapido; ver el extra [beto].
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "cryptography>=43.0",
+    "networkx>=3.4",
+    "python-dateutil>=2.9",
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
+    "requests>=2.32",
+    # Autenticacion: argon2id es la primera opcion de OWASP para hash de
+    # contrasenas (memory-hard, sin el truncado silencioso de 72 bytes de bcrypt).
+    "argon2-cffi>=23.1",
+    # Migraciones de esquema: create_all() crea tablas nuevas pero no agrega
+    # columnas a tablas existentes (ver el docstring de TenantProfile).
+    "alembic>=1.13",
+]
+
+[project.optional-dependencies]
+# Capa 5 con transformer. Se instala aparte porque torch es grande y la demo
+# tiene que poder levantarse sin el (cae al baseline automaticamente).
+beto = [
+    "torch>=2.9",
+    "transformers>=4.45",
+]
+# Conector Gmail real.
+gmail = [
+    "google-auth-oauthlib>=1.2",
+    "google-api-python-client>=2.149",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+    "ruff>=0.7",
+]
+
+[project.scripts]
+antiphishing = "antiphishing.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/antiphishing"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# "backend" hace importable el paquete antiphishing; "." permite que los tests
+# compartan constantes via `from tests.conftest import ...`.
+pythonpath = ["backend", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# B008 prohibe llamar funciones en los valores por defecto de los argumentos, y
+# tiene razon en general: el valor se evalua una vez, al definir la funcion, y un
+# default mutable compartido entre llamadas es una fuente clasica de errores.
+#
+# La inyeccion de dependencias de FastAPI es justamente la excepcion: `Depends`,
+# `Query` y `Header` no producen un valor, producen un marcador que el framework
+# resuelve en cada request. Escribirlos de otra forma es pelearse con el diseno
+# de la libreria. Sin esta lista, `make lint` reportaba doce errores que no lo
+# eran y que por lo tanto nadie miraba, que es la peor forma de tener un linter.
+#
+# `requiere_rol` entra por la misma puerta: es una fabrica que devuelve la
+# dependencia, y se evalua una sola vez al definir la funcion, igual que
+# `Depends`. Lo que devuelve es un cierre inmutable -no hay estado compartido
+# entre llamadas-, asi que el peligro que B008 vigila no existe. La alternativa
+# seria declarar veintisiete constantes de modulo para escribir
+# `Depends(requiere_rol("administrador"))` una vez cada una, que hace el codigo
+# menos legible sin hacerlo mas correcto.
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Header",
+    "fastapi.Body",
+    "fastapi.Path",
+    "fastapi.Form",
+    "fastapi.File",
+    "antiphishing.api.deps.requiere_rol",
+]

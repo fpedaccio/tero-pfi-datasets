@@ -1,0 +1,26 @@
+{
+  "name": "antiphishing-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Panel y bandeja de la plataforma antiphishing \u2014 PFI Pedaccio/Prados, UADE",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "dev:auto": "next dev"
+  },
+  "dependencies": {
+    "next": "16.3.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5.7.0"
+  }
+}

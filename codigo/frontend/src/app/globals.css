@@ -1,0 +1,521 @@
+@import "tailwindcss";
+
+/* Sistema visual de Tero.
+ *
+ * Baja a la interfaz el manual de marca de la presentacion del PFI (2026), que
+ * reemplaza al sistema anterior -papel blanco, tinta neutra, acento salvia-.
+ * Aquel era correcto y era anonimo: cualquier panel de administracion podia
+ * verse igual. Este tiene que verse como Tero y como nada mas.
+ *
+ * Las tres decisiones que lo ordenan:
+ *
+ * 1. **El campo, no la sala de servidores.** El fondo es hueso -el papel calido
+ *    de la marca- y la superficie solida es el Verde Monte. La categoria entera
+ *    se dibuja en azul oscuro sobre negro; Tero no.
+ *
+ * 2. **El rojo es senal, nunca estilo.** El Rojo Tero vive en el ojo del
+ *    isotipo y en lo critico. Si aparece de adorno en un encabezado, la alerta
+ *    que de verdad importa deja de distinguirse. Vale lo mismo para el ambar.
+ *
+ * 3. **Lo interpretado y lo literal se ven distinto.** Lo que la plataforma
+ *    dedujo va en la tipografia de texto y esquina redondeada; lo que la
+ *    plataforma recibio -un dominio, un CBU, un Message-ID- va en monoespaciada
+ *    y esquina dura. Ayuda a no confundir la lectura del motor con el hecho del
+ *    correo.
+ *
+ * El tema es claro, sin variante oscura, y sigue siendo una decision: la
+ * defensa se expone con proyector, donde el fondo oscuro pierde contraste con
+ * la luz del aula. Lo oscuro aparece acotado -barra lateral, bloques de marca-
+ * que es exactamente como lo usa la presentacion.
+ */
+
+@theme {
+  /* -- superficies -------------------------------------------------------
+     El hueso de la marca (#F9F6ED en la presentacion) es el papel. El panel
+     sube apenas sobre el fondo en lugar de ir a blanco puro: el blanco
+     quirurgico al lado del hueso se lee como un bug de color, no como una
+     tarjeta. */
+  /* -- las superficies de papel ------------------------------------------
+     Todas son crema. **Ninguna es blanca, ni se acerca.**
+
+     La primera version puso el lienzo en crema y las tarjetas en #FFFDF8, que
+     a simple vista es blanco. El efecto era el contrario del buscado: en lugar
+     de un panel apoyado sobre papel, se veian rectangulos blancos recortados
+     sobre un fondo que de golpe parecia sucio. El crema dejaba de ser el color
+     de la marca y pasaba a ser el hueco entre las tarjetas.
+
+     Ahora la tarjeta va **mas calida que el lienzo, no mas blanca**: se lee
+     como una zona del mismo papel y no como una hoja encima. El campo de
+     formulario si sube, porque ahi el contraste significa algo -es donde se
+     escribe- pero sube a hueso, no a blanco. */
+  --color-lienzo: #f7f3e9;
+  /* El hueso es **el texto sobre Verde Monte**, no una superficie. Se uso un
+     tiempo como fondo de los campos y de la opcion elegida, y ahi volvia a
+     aparecer el blanco que la marca no quiere: a #FBF8F1 sobre crema se ve
+     blanco. Lo que sube sobre el lienzo ahora es el propio lienzo con el
+     contorno marcado, o el velo. */
+  --color-hueso: #fbf8f1;
+  --color-papel: #fbf8f1;
+  --color-panel: #f3eee1;
+  --color-panel-alto: #ece5d4;
+  --color-velo: rgba(26, 21, 14, 0.04);
+  --color-borde: rgba(26, 21, 14, 0.14);
+  --color-borde-suave: rgba(26, 21, 14, 0.08);
+
+  /* -- tinta -------------------------------------------------------------
+     El casi-negro de la marca es calido (#1A150E), no gris. Los dos registros
+     secundarios son verdosos, como el gris de la presentacion, pero oscurecidos
+     hasta pasar contraste sobre hueso: copiar el color exacto de una lamina de
+     proyector y usarlo para texto de 12 px rompe la accesibilidad. */
+  --color-tinta: #1a150e;
+  --color-tinta-suave: #4e5a52;
+  --color-tinta-tenue: #646e63;
+  --color-tinta-inversa: #f9f6ed;
+
+  /* -- verde monte: la superficie solida de la marca ---------------------
+     Es el color primario y el de las acciones principales. Reemplaza a la
+     pildora negra del sistema anterior. */
+  --color-monte: #0a2616;
+  --color-monte-alto: #15402a;
+  --color-monte-bajo: #061a0f;
+  --color-monte-velo: rgba(10, 38, 22, 0.06);
+  --color-monte-borde: rgba(10, 38, 22, 0.18);
+
+  /* -- acento interactivo ------------------------------------------------
+     Un verde medio para foco, enlaces y seleccion. El Monte es tan oscuro que
+     como anillo de foco se confunde con el borde; este llega a 5,9:1 sobre
+     hueso y se distingue. */
+  --color-acento: #1f6b45;
+  --color-acento-claro: #d3e2d8;
+  --color-acento-velo: rgba(31, 107, 69, 0.1);
+  --color-acento-borde: rgba(31, 107, 69, 0.26);
+
+  /* -- acentos de marca --------------------------------------------------
+     Celeste Pampa y Arena. No son estados: son para ilustracion, datos
+     neutros y superficies calidas. Nunca significan riesgo. */
+  --color-pampa: #a1cadd;
+  --color-pampa-texto: #2b6c8a;
+  --color-pampa-velo: rgba(161, 202, 221, 0.22);
+  --color-pampa-borde: rgba(161, 202, 221, 0.55);
+  --color-arena: #b9a38a;
+  --color-arena-claro: #ebdfca;
+
+  /* -- escala de riesgo ---------------------------------------------------
+     Los cuatro niveles salen de la paleta de la marca: el verde de la posta, el
+     Ambar Aviso, un naranja intermedio y el Rojo Tero. Cada nivel lleva tres
+     registros -vivo para puntos y barras, oscuro para texto, velo para fondo-
+     porque el vivo no pasa contraste como texto sobre hueso.
+     Ademas del color, cada nivel lleva siempre su etiqueta escrita: el color
+     solo no comunica a quien no lo distingue. */
+  --color-limpio: #2f9e68;
+  --color-limpio-texto: #1b6342;
+  --color-limpio-velo: rgba(47, 158, 104, 0.12);
+  --color-limpio-borde: rgba(47, 158, 104, 0.34);
+
+  --color-sospechoso: #eb9e00;
+  --color-sospechoso-texto: #8a5d05;
+  --color-sospechoso-velo: rgba(235, 158, 0, 0.14);
+  --color-sospechoso-borde: rgba(235, 158, 0, 0.4);
+
+  --color-riesgoso: #e2621f;
+  /* El naranja de la marca, para la cinta de la puesta en marcha. Es el mismo
+     #F44727 del manual -el token `critico` esta en #F34727: un punto de rojo
+     de diferencia-, y la cinta es el unico lugar fuera de la escala de riesgo
+     donde se usa. Lo que la distingue de una alerta es la forma, no el color:
+     la escala se dibuja como un punto, una barra o un velo del tamanio de una
+     fila, y esto es una banda solida que cruza la pantalla entera.
+     El texto encima va en tinta y no en crema: el crema da 3,4:1 y no llega al
+     minimo de 4,5 para 13 px, la tinta da 4,99 y pasa holgado. */
+  --color-riesgoso-banda: #f44727;
+  --color-riesgoso-texto: #9e3c0a;
+  --color-riesgoso-velo: rgba(226, 98, 31, 0.12);
+  --color-riesgoso-borde: rgba(226, 98, 31, 0.38);
+
+  /* El Rojo Tero. Es el ojo del isotipo y es el grito: no se usa en ningun
+     lugar donde no haya que gritar. */
+  --color-critico: #f34727;
+  --color-critico-texto: #b82f14;
+  --color-critico-velo: rgba(243, 71, 39, 0.12);
+  --color-critico-borde: rgba(243, 71, 39, 0.38);
+
+  /* -- tipografia ---------------------------------------------------------
+     Las dos familias son las de la presentacion: **Bricolage Grotesque** para
+     lo que la marca dice en voz alta -titulos, logotipo, cifras grandes- y
+     **Work Sans** para la interfaz. Las dos se sirven desde el propio build
+     (ver layout.tsx): la demo tiene que poder correr sin red, y una fuente que
+     no llega desplaza toda la maqueta en el peor momento posible. Las
+     variables las define next/font. */
+  --font-display: var(--fuente-display), "Bricolage Grotesque", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-sans: var(--fuente-texto), "Work Sans", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* -- radios -------------------------------------------------------------
+     La presentacion usa tarjetas de esquina muy generosa. Se adopta, un punto
+     mas sobria: 18 px sostiene una tabla adentro, 28 px la deforma. */
+  --radius-tarjeta: 18px;
+  --radius-bloque: 24px;
+  --radius-campo: 11px;
+  --radius-dato: 4px;
+}
+
+/* --------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------ */
+
+* {
+  border-color: var(--color-borde-suave);
+}
+
+html {
+  background: var(--color-lienzo);
+}
+
+body {
+  background: var(--color-lienzo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  /* La presentacion compone Work Sans con -5% de tracking, pero lo hace a 30 y
+     40 px. A 13 y 14 px ese mismo valor junta las letras hasta volver dudoso un
+     dominio. Se baja a la mitad: el aire de la marca se conserva y el dato
+     literal se sigue leyendo, que es lo que una pantalla antifraude no puede
+     negociar. Los titulos si llevan el tracking apretado del original. */
+  letter-spacing: -0.014em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* `pretty` evita el huerfano: la ultima linea de un parrafo no queda con una
+     sola palabra. Va en el body para que lo herede todo el texto corrido, que
+     es la mayor parte de la interfaz. Los parrafos cortos -una bajada, una
+     ayuda, un pie- llevan ademas `balance` desde sus componentes, que reparte
+     las dos o tres lineas parejas en lugar de llenar la primera y dejar un
+     resto. `balance` no va en el body porque el navegador lo aplica hasta
+     cuatro o seis lineas y encima cuesta: en un parrafo largo no hace nada. */
+  text-wrap: pretty;
+}
+
+/* Los titulos van en la tipografia de marca, apretados y de peso alto, que es
+   como los dibuja la presentacion. El tracking negativo crece con el tamano
+   porque la fuente abre naturalmente al escalar. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: -0.034em;
+}
+
+/* Bloques de texto largo: se evita la linea huerfana al final del parrafo. */
+p {
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+ * Utilidades propias
+ * ------------------------------------------------------------------------ */
+
+/* Titulo de marca: lo que en la presentacion va en Bricolage pesado. Se aplica
+   a mano donde un h2 no corresponde semanticamente -una cifra, el logotipo-. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Cifras alineadas verticalmente en una columna aunque cambien de ancho. */
+.cifra {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* El registro "dato literal": lo que la plataforma recibio, no lo que dedujo.
+   Dominios, direcciones, Message-IDs, marcadores de anonimizacion. */
+.dato {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: -0.01em;
+}
+
+/* El rotulo chico: la linea que presenta un bloque sin competir con su titulo.
+   Reemplaza al `.antetitulo`, que iba en mayusculas espaciadas como en la
+   presentacion.
+   Primero se bajo la racion -de mas de veinte a uno o dos por pantalla- y
+   despues se saco del todo: en una lamina proyectada una tagline en mayusculas
+   ordena, pero en una interfaz se lee como una etiqueta de sistema, y con
+   cualquier dato real al lado parece puesta por una maquina. La jerarquia la
+   da el tamanio y el color, que es mas barato y envejece mejor. */
+.rotulo {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+}
+
+/* -- Movimiento ----------------------------------------------------------
+ *
+ * Tres reglas que explican todo lo de abajo.
+ *
+ * 1. **Solo `opacity` y `transform`.** Son las dos propiedades que el
+ *    navegador puede animar en el compositor, sin recalcular layout ni
+ *    repintar. Animar `height`, `top` o `margin` en una lista de cincuenta
+ *    correos se nota en una maquina de oficina, que es donde Tero corre.
+ * 2. **Corto.** 180 ms la entrada de un elemento, 240 ms el cambio de
+ *    pantalla. Lo suficiente para que el ojo siga de donde salio algo, no
+ *    tanto como para esperarlo. Una aplicacion que se usa todos los dias no
+ *    puede cobrar medio segundo por cada clic.
+ * 3. **Nada entra desde invisible y se queda ahi.** La animacion arranca en
+ *    `opacity: 0` pero el estado final es el normal, asi que si el JavaScript
+ *    falla o la animacion no corre, la pantalla igual se ve entera.
+ *
+ * Y la condicion de siempre: quien pidio menos movimiento en su sistema
+ * operativo no recibe ninguno. No es un extra de accesibilidad, es que el
+ * movimiento le da nauseas o le dispara una migrania a gente real. */
+
+@keyframes tero-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tero-aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* La pantalla entera al navegar. Sube menos que un elemento suelto -4 px- y
+   tarda un poco mas: mover mucho una pagina completa marea. */
+@keyframes tero-pantalla {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.entra {
+  animation: tero-entra 180ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.aparece {
+  animation: tero-aparece 160ms ease-out both;
+}
+
+.entra-pantalla {
+  animation: tero-pantalla 240ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* La escalera: los hijos entran uno atras de otro.
+   Se corta en el octavo porque de ahi en adelante el retraso acumulado se
+   empieza a sentir como lentitud y no como ritmo, y porque una bandeja tiene
+   cincuenta filas: escalonarlas todas haria que la ultima entre casi un
+   segundo tarde. Del noveno en adelante entran todos juntos. */
+.escalera > * {
+  animation: tero-entra 180ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.escalera > *:nth-child(1) { animation-delay: 0ms; }
+.escalera > *:nth-child(2) { animation-delay: 22ms; }
+.escalera > *:nth-child(3) { animation-delay: 44ms; }
+.escalera > *:nth-child(4) { animation-delay: 66ms; }
+.escalera > *:nth-child(5) { animation-delay: 88ms; }
+.escalera > *:nth-child(6) { animation-delay: 110ms; }
+.escalera > *:nth-child(7) { animation-delay: 132ms; }
+.escalera > *:nth-child(n + 8) { animation-delay: 150ms; }
+
+/* El pliegue, al abrirse. `details` no anima su propia apertura, asi que lo
+   que se anima es el contenido una vez que el navegador ya lo mostro. */
+details[open] > div {
+  animation: tero-entra 180ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra,
+  .aparece,
+  .entra-pantalla,
+  .escalera > *,
+  details[open] > div {
+    animation: none;
+  }
+  /* Tambien las transiciones de hover y foco, que son las otras que se
+     mueven. Se dejan instantaneas en lugar de sacarlas: el estado tiene que
+     seguir cambiando, lo que no tiene que haber es recorrido. */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* El desplegable.
+ *
+ * La flecha la dibuja Tero y no el navegador. La nativa se planta pegada al
+ * borde derecho y el texto le pasa por abajo: «Ciudad Autonoma de Buenos
+ * Aires» quedaba cortado contra la flecha. Con `appearance: none` mas el
+ * espacio a la derecha el texto tiene su lugar, y de paso la flecha es la
+ * misma en Chrome, Safari y Firefox, y la misma que la del pliegue.
+ *
+ * Va como clase y no dentro del componente porque hay seis `select` escritos
+ * a mano fuera de `ui.tsx` -la hora, la casilla, el cliente, el nivel- y todos
+ * tenian el mismo problema. */
+.selector {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M2.5%204.5%20L6%208%20L9.5%204.5%22%20fill%3D%22none%22%20stroke%3D%22%234e5a52%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.8rem 0.8rem;
+}
+
+/* El mismo desplegable, sobre la barra lateral: el trazo en hueso, porque el
+   de tinta se perdia contra el Verde Monte. */
+.selector-claro {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M2.5%204.5%20L6%208%20L9.5%204.5%22%20fill%3D%22none%22%20stroke%3D%22%23fbf8f1%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* La barra de riesgo por capa. El ancho lo fija el puntaje y la opacidad la
+   confianza: una capa que puntua alto pero sabe poco se ve tenue, que es
+   exactamente lo que la fusion hace con ella. */
+.barra-capa {
+  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Foco visible y consistente. Se define una vez para que ningun control quede
+   sin indicacion de foco al navegar con teclado. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Sobre superficie Monte el anillo verde desaparece: ahi el foco va en hueso. */
+:where(.sobre-monte) :where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline-color: var(--color-hueso);
+}
+
+/* El deslizador de los umbrales.
+ *
+ * Se dibuja entero a mano en lugar de usar `accent-color`, por dos razones.
+ * La primera es que `accent-color` pinta lo lleno y el pulgar pero deja el
+ * carril vacio en el gris del sistema, que sobre crema se ve blanco. La
+ * segunda, y la que importa: cada deslizador tiene que llevar **el color de
+ * su nivel**. El de Sospechoso arrastra ambar, el de Riesgoso naranja y el de
+ * Critico Rojo Tero. Son los tres controles de toda la interfaz donde el color
+ * de la escala es correcto, porque lo que se esta moviendo es literalmente el
+ * corte de ese nivel: el control y lo que controla son la misma cosa.
+ *
+ * El carril vacio va en `panel-alto`, un paso mas oscuro que el papel, no en
+ * blanco.
+ *
+ * Lo lleno se pinta con un degradado de dos tramos sobre el fondo del propio
+ * input, calculado desde `--relleno`, que la pantalla escribe como variable
+ * en linea. Es la unica forma de colorear lo lleno sin un segundo elemento
+ * debajo. */
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-nivel, var(--color-acento)) 0 var(--relleno, 0%),
+    var(--color-panel-alto) var(--relleno, 0%) 100%
+  );
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-panel-alto);
+}
+input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-nivel, var(--color-acento));
+}
+
+/* El pulgar lleva el color del nivel y un halo del papel, para que se lea
+   tanto sobre el tramo lleno como sobre el vacio. */
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: var(--color-nivel, var(--color-acento));
+  box-shadow: 0 0 0 3px var(--color-lienzo), 0 1px 2px rgba(10, 38, 22, 0.25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-nivel, var(--color-acento));
+  box-shadow: 0 0 0 3px var(--color-lienzo), 0 1px 2px rgba(10, 38, 22, 0.25);
+}
+input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* --------------------------------------------------------------------------
+ * Cromo del navegador
+ * ------------------------------------------------------------------------ */
+
+::selection {
+  background: var(--color-acento-velo);
+  color: var(--color-tinta);
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 21, 14, 0.18);
+  border: 3px solid var(--color-lienzo);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 21, 14, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

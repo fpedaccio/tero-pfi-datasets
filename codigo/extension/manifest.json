@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Tero para Gmail y Outlook",
+  "version": "0.1.0",
+  "description": "Análisis antiphishing de Tero sobre los correos que abrís en Gmail y en Outlook en la Web. El análisis es efímero: nada se guarda.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*",
+        "https://outlook.cloud.microsoft/*"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "opciones.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Tero: abrir la configuración"
+  },
+  "icons": {
+    "16": "iconos/tero-16.png",
+    "48": "iconos/tero-48.png",
+    "128": "iconos/tero-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fuentes/*.woff2"
+      ],
+      "matches": [
+        "https://mail.google.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*",
+        "https://outlook.cloud.microsoft/*"
+      ]
+    }
+  ]
+}

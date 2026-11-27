@@ -1,0 +1,48 @@
+{
+  "fecha": "2026-10-23T11:35:44",
+  "modelo_llm": "gemini-2.5-flash",
+  "mensajes": 208,
+  "respuestas_validas": 208,
+  "umbral_propio": 0.9157575757575758,
+  "propio": {
+    "umbral": 0.9158,
+    "exactitud": 0.9567,
+    "precision": 0.9808,
+    "recall": 0.9358,
+    "f1": 0.9577,
+    "roc_auc": 0.9807,
+    "pr_auc": 0.9874,
+    "tasa_falsos_positivos": 0.0202,
+    "matriz_confusion": {
+      "verdaderos_positivos": 102,
+      "falsos_positivos": 2,
+      "verdaderos_negativos": 97,
+      "falsos_negativos": 7
+    },
+    "total": 208
+  },
+  "llm": {
+    "umbral": 0.5,
+    "exactitud": 0.9231,
+    "precision": 0.9189,
+    "recall": 0.9358,
+    "f1": 0.9273,
+    "roc_auc": 0.9552,
+    "pr_auc": 0.9421,
+    "tasa_falsos_positivos": 0.0909,
+    "matriz_confusion": {
+      "verdaderos_positivos": 102,
+      "falsos_positivos": 9,
+      "verdaderos_negativos": 90,
+      "falsos_negativos": 7
+    },
+    "total": 208
+  },
+  "acuerdo": 0.9182692307692307,
+  "kappa": 0.8365384615384615,
+  "inciertos": {
+    "cantidad": 3,
+    "acierto_propio": 0.3333333333333333,
+    "acierto_llm": 1.0
+  }
+}

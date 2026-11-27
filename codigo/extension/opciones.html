@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tero para Gmail y Outlook · Opciones</title>
+  <style>
+    /* Pantalla de opciones de la extension.
+     *
+     * Tiene que verse de la misma familia que el panel: es la misma marca y el
+     * mismo producto, y que la extension parezca software de otro proveedor es
+     * la forma mas barata de perder la confianza que el banner construye.
+     *
+     * Los valores son los tokens de frontend/src/app/globals.css escritos a
+     * mano: aca no hay Tailwind ni hoja compartida -es una pagina suelta del
+     * paquete-, asi que el unico contrato posible es que los hexadecimales sean
+     * exactamente los de alla. Si cambian alla, cambian aca.
+     *
+     * Tres cosas que esta pantalla tuvo y ya no:
+     *
+     * 1. **La marca en una tarjeta flotante.** El bloque de Monte era un
+     *    rectangulo redondeado suspendido sobre el crema, con sombra. Se leia
+     *    encapsulado, como un cartel pegado encima de la pagina. Ahora es una
+     *    banda a todo el ancho, igual que la cabecera del alta guiada: ancla la
+     *    pantalla en lugar de flotar sobre ella.
+     * 2. **La tagline en mayusculas** («ANALISIS ANTIPHISHING»). En una lamina
+     *    proyectada un rotulo en caja alta ordena; en una interfaz se lee como
+     *    etiqueta de sistema.
+     * 3. **Las tarjetas blancas.** Iban en #FFFDF8, que a simple vista es
+     *    blanco, y hacian que el crema de atras pareciera el hueco entre ellas
+     *    en lugar del color de la marca. El formulario ahora no tiene
+     *    superficie propia -los campos solos alcanzan para estructurarlo- y lo
+     *    unico que queda en tarjeta es privacidad, que es un texto aparte y si
+     *    gana con estar contenido. */
+    @font-face {
+      font-family: "Tero Display";
+      src: url("fuentes/BricolageGrotesque-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Tero Texto";
+      src: url("fuentes/WorkSans-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --lienzo: #f7f3e9;
+      --hueso: #fbf8f1;
+      --panel: #f3eee1;
+      --panel-alto: #ece5d4;
+      --monte: #0a2616;
+      --monte-alto: #15402a;
+      --tinta: #1a150e;
+      --tinta-suave: #4e5a52;
+      --tinta-tenue: #646e63;
+      --acento: #1f6b45;
+      --arena: #b9a38a;
+      --arena-claro: #ebdfca;
+      --pampa: #a1cadd;
+      --borde: rgba(26, 21, 14, 0.14);
+      --borde-suave: rgba(26, 21, 14, 0.08);
+      --limpio-texto: #1b6342;
+      /* Rojo Tero en su registro de texto. Unico uso: el fallo de una accion
+         que el usuario acaba de pedir. Nunca de adorno. */
+      --critico-texto: #b82f14;
+      --sans: "Tero Texto", "Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --display: "Tero Display", "Bricolage Grotesque", var(--sans);
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--sans);
+      font-size: 14px;
+      letter-spacing: -0.009em;
+      text-wrap: pretty;
+      color: var(--tinta);
+      background: var(--lienzo);
+      margin: 0;
+      padding: 0 0 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* -- La banda de marca ------------------------------------------------ */
+    .banda {
+      background: var(--monte);
+      color: var(--hueso);
+      padding: 22px 16px;
+      margin-bottom: 36px;
+    }
+    .banda-interior {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .banda svg { width: 42px; height: auto; flex: none; }
+    .banda h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -0.03em;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .banda .bajada {
+      display: block;
+      font-size: 12.5px;
+      color: rgba(251, 248, 241, 0.6);
+      margin-top: 2px;
+    }
+
+    main { max-width: 620px; margin: 0 auto; padding: 0 16px; }
+    .subtitulo {
+      color: var(--tinta-suave);
+      text-wrap: balance;
+      margin: 0 0 26px;
+    }
+
+    /* -- El formulario, sin superficie propia ----------------------------- */
+    label { display: block; font-weight: 600; margin: 22px 0 6px; }
+    label:first-of-type { margin-top: 0; }
+    .ayuda {
+      color: var(--tinta-tenue);
+      font-size: 13px;
+      text-wrap: balance;
+      margin: 5px 0 0;
+      line-height: 1.5;
+    }
+    input {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      color: var(--tinta);
+      border: 1px solid var(--borde);
+      /* rounded-campo: los controles son mas sobrios que las tarjetas. */
+      border-radius: 11px;
+      background: var(--hueso);
+      transition: border-color 150ms ease;
+    }
+    input:hover { border-color: rgba(10, 38, 22, 0.3); }
+    /* La URL y la clave son datos literales -lo que la plataforma recibe, no lo
+       que deduce-: van en monoespaciada, como el registro `.dato` del panel. */
+    input[type="url"], input[type="password"], input[type="email"] {
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+    /* El interruptor rompe el patron de los campos: no ocupa el ancho ni lleva
+       la etiqueta arriba. Va sobre Celeste Pampa, que es como el panel dibuja
+       lo que clasifica sin opinar, y asi se separa de los tres campos de
+       conexion: es la unica decision de privacidad de la pantalla. */
+    .bloque-interruptor {
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(161, 202, 221, 0.22);
+    }
+    label.interruptor {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      cursor: pointer;
+    }
+    label.interruptor input { width: auto; margin: 0; accent-color: var(--acento); }
+    .bloque-interruptor .ayuda { margin-top: 8px; }
+
+    .acciones { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 9px 20px;
+      /* Botones y pestanias son pildoras. */
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: var(--hueso);
+      color: var(--tinta);
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, transform 100ms ease;
+    }
+    button:hover { background: var(--panel-alto); border-color: rgba(10, 38, 22, 0.35); }
+    button:active { transform: scale(0.985); }
+    /* La accion principal es el unico bloque solido de la pantalla fuera de la
+       banda, y es Monte: esa es la respuesta de la marca a "necesito que esto
+       resalte". */
+    button.primario {
+      background: var(--monte);
+      border-color: var(--monte);
+      color: var(--hueso);
+      box-shadow: 0 1px 2px rgba(10, 38, 22, 0.18);
+    }
+    button.primario:hover { background: var(--monte-alto); border-color: var(--monte-alto); }
+    button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+    #resultado { margin-top: 16px; font-size: 13.5px; min-height: 20px; }
+    #resultado.ok { color: var(--limpio-texto); }
+    #resultado.fallo { color: var(--critico-texto); }
+
+    /* -- Privacidad -------------------------------------------------------
+       Es lo unico que queda en tarjeta, y en Arena: no se opera, se lee. Es el
+       texto que explica que hace Tero con el correo de la persona, o sea el
+       unico bloque de esta pantalla que alguien podria querer leer entero
+       antes de instalar nada. Contenerlo ayuda; al formulario no le hacia
+       falta. */
+    .privacidad {
+      margin-top: 40px;
+      background: var(--arena-claro);
+      border-radius: 18px;
+      padding: 22px 24px;
+    }
+    .privacidad h2 {
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+    .privacidad p { color: var(--tinta-suave); margin: 0; line-height: 1.6; }
+
+    /* -- Movimiento -------------------------------------------------------
+       Lo mismo que el panel: solo opacidad y desplazamiento, corto, y nada
+       para quien pidio menos movimiento en su sistema. */
+    @keyframes tero-entra {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+    .banda, main > * { animation: tero-entra 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    main > *:nth-child(2) { animation-delay: 40ms; }
+    main > *:nth-child(3) { animation-delay: 70ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- El isotipo del manual de marca, transcrito de
+       frontend/src/components/Marca.tsx. El ojo es un hueco (fill-rule evenodd
+       sobre el trazado de la cabeza) y no un punto pintado: asi el mismo dibujo
+       sirve sobre Monte, sobre hueso y sobre una foto. Aca va siempre hueco: el
+       Rojo Tero esta reservado a la alerta critica. -->
+  <header class="banda">
+    <div class="banda-interior">
+      <svg viewBox="0 0 252 111" fill="none" aria-hidden="true" focusable="false">
+      <path d="M72.0713 45.31C75.2467 27.5813 86.8446 12.7933 102.545 5.2983C103.182 4.99034 103.827 4.69837 104.476 4.42041L72.0713 45.31Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+      <path d="M126.016 0C149.391 0 169.349 14.722 177.233 35.4603C179.553 41.5805 180.829 48.2196 180.829 55.1617C180.829 58.5212 180.529 61.8178 179.956 65.0123C175.34 90.7779 152.944 110.326 126.016 110.326C95.7436 110.326 71.2021 85.6286 71.2021 55.1617C71.2021 51.8001 71.4991 48.5065 72.071 45.31L104.476 4.42041C111.091 1.57379 118.37 0 126.016 0ZM133.084 19.7054C123.777 20.1853 116.372 27.9303 116.372 37.415C116.372 47.2077 124.263 55.1467 133.992 55.1467C143.723 55.1467 151.609 47.2077 151.609 37.415C151.609 27.9273 144.207 20.1823 134.897 19.7054L133.992 19.6824L133.084 19.7054Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+      <path d="M72.0714 45.31C75.2468 27.5814 86.8447 12.7933 102.545 5.29834L3.23518 51.3012C0.54568 52.5251 -1.38196 57.0804 1.25955 58.4083C12.0066 63.8186 26.3899 63.6006 37.5448 59.1022L72.0714 45.31Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+      <path d="M177.233 35.4605C179.554 41.5807 180.83 48.2198 180.83 55.1619C180.83 58.5214 180.53 61.818 179.957 65.0126L223.081 41.4297C226.71 39.448 225.211 33.8967 221.083 34.0297L177.233 35.4605Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+      </svg>
+      <div>
+        <h1>Tero para Gmail y Outlook</h1>
+        <span class="bajada">Se configura una vez</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p class="subtitulo">
+      Tero necesita saber dónde está el servidor de análisis de tu empresa. Si no
+      sabés qué poner acá, pedíselo a quien administra Tero.
+    </p>
+
+    <form id="formulario">
+      <label for="apiBase">Dirección del servidor</label>
+      <input id="apiBase" type="url" placeholder="http://localhost:8000" />
+      <p class="ayuda">Si no es una dirección local, Chrome te va a pedir permiso.</p>
+
+      <label for="token">Clave de la extensión</label>
+      <input id="token" type="password" autocomplete="off" />
+      <p class="ayuda">
+        Se genera en Ajustes, dentro del panel de Tero. Si el servidor todavía no
+        pide clave, dejalo vacío.
+      </p>
+
+      <label for="casilla">Tu casilla</label>
+      <input id="casilla" type="email" placeholder="usuario@empresa.com.ar" />
+      <p class="ayuda">Sólo hace falta si Tero no logra detectarla solo en Gmail o en Outlook.</p>
+
+      <div class="bloque-interruptor">
+        <label class="interruptor" for="marcarLista">
+          <input id="marcarLista" type="checkbox" />
+          <!-- "La bandeja", como se llama en el panel la lista de correos
+               recibidos. Decia "la lista del buzón": tercer nombre para lo
+               mismo, al lado de un campo que ya dice "casilla". -->
+          <span>Marcar el riesgo en la lista de la bandeja</span>
+        </label>
+        <p class="ayuda" id="ayuda-marcar-lista"></p>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="primario">Guardar</button>
+        <button type="button" id="probar">Probar conexión</button>
+      </div>
+      <p id="resultado" role="status"></p>
+    </form>
+
+    <section class="privacidad">
+      <h2>Qué hace Tero con tu correo</h2>
+      <p id="texto-privacidad"></p>
+    </section>
+  </main>
+  <script src="dist/opciones/opciones.js"></script>
+</body>
+</html>

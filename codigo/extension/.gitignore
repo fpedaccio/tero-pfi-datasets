@@ -1,0 +1,6 @@
+# El .gitignore de la raiz ignora dist/ globalmente (el build de Python), pero
+# el dist/ de la extension SI se commitea: cargar la extension descomprimida no
+# debe exigir tener node instalado.
+!dist/
+
+node_modules/

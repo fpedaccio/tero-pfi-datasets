@@ -5,6 +5,7 @@ Este repositorio publica los datasets que generó el Proyecto Final de Ingenier�
 | Carpeta | Qué contiene |
 |---|---|
 | [`correos_sinteticos/`](correos_sinteticos/) | Buzón sintético de 3.215 correos y 24 escenarios etiquetados (18 de fraude y 6 legítimos), junto con el código que lo genera. Con este buzón se evaluó el motor de detección completo. |
+| [`codigo/`](codigo/) | Código fuente de la plataforma: motor de detección multicapa (backend en Python), panel web (Next.js) y extensión para Gmail y Outlook en la Web. Las instrucciones para correrlo están en su [README](codigo/README.md). |
 
 ## Dataset externo utilizado
 

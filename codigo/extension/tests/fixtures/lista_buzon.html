@@ -1,0 +1,122 @@
+<!-- Estructura representativa de la VISTA DE LISTA del buzon de Gmail, con datos
+     inventados. Es la fixture mas importante del proyecto y tambien la mas
+     insegura: a diferencia del mensaje abierto, esta vista casi no tiene
+     atributos semanticos. En octubre de 2026 SI se calibro contra un Gmail real
+     (ver la fila 6, que reproduce la estructura medida alli: ids en un span
+     hijo y no en el tr). Lo que se reproduce es el patron conocido -tabla de
+     tr.zA, span[email] para el remitente, span.bog para el asunto, span.y2 para
+     el fragmento, td.xW para la hora- y, a proposito, un caso por cada camino de
+     fallback que el parser tiene que aguantar:
+
+       fila 1: completa y con data-legacy-message-id (el caso feliz).
+       fila 2: sin ids en el tr -> la clave se deriva de remitente+asunto+hora.
+       fila 3: remitente sin direccion, solo nombre visible (span.yP).
+       fila 4: sin span.bog ni span.y2 -> el asunto sale del fallback de la celda.
+       fila 5: la del Gmail real: sin ids en el tr, con los ids en un span hijo.
+       fila 6: encabezado de seccion, sin remitente ni asunto: NO es un correo. -->
+<a class="gb_B" href="https://accounts.google.com/SignOutOptions?hl=es"
+   aria-label="Cuenta de Google: Carla Bianchi (carla.bianchi@gmail.com)"></a>
+<div role="main">
+  <table class="F cf zt">
+    <tbody>
+      <tr class="zA zE" role="row"
+          data-legacy-message-id="18d4f0a1b2c30001"
+          data-thread-id="thread-f:1809331592841520001">
+        <td class="PF xY"><div role="checkbox" aria-label="Seleccionar"></div></td>
+        <td class="apU xY"><span class="T-KT" role="button" aria-label="Destacar"></span></td>
+        <td class="yX xY">
+          <div class="yW">
+            <span class="zF" email="marisa.lopez@quimicadelsur.com.ar" name="Marisa Lopez">Marisa Lopez</span>
+          </div>
+        </td>
+        <td class="xY a4W">
+          <div class="y6">
+            <span class="bog">Factura del mes de julio</span>
+            <span class="y2"> - Hola Carla, te paso la factura de julio como todos los meses.</span>
+          </div>
+        </td>
+        <td class="xW xY"><span title="mié, 6 ago 2026, 9:41">9:41</span></td>
+      </tr>
+
+      <tr class="zA zE" role="row">
+        <td class="PF xY"><div role="checkbox" aria-label="Seleccionar"></div></td>
+        <td class="apU xY"><span class="T-KT" role="button" aria-label="Destacar"></span></td>
+        <td class="yX xY">
+          <div class="yW">
+            <span class="zF" email="pagos@quimica-delsur.com.ar" name="Pagos Quimica del Sur">Pagos Quimica del Sur</span>
+          </div>
+        </td>
+        <td class="xY a4W">
+          <div class="y6">
+            <span class="bog">URGENTE: cambio de CBU para el pago de hoy</span>
+            <span class="y2"> - Necesitamos que la transferencia salga antes de las 12 al CBU nuevo.</span>
+          </div>
+        </td>
+        <td class="xW xY"><span title="mié, 6 ago 2026, 8:12">8:12</span></td>
+      </tr>
+
+      <tr class="zA yO" role="row">
+        <td class="PF xY"><div role="checkbox" aria-label="Seleccionar"></div></td>
+        <td class="apU xY"><span class="T-KT" role="button" aria-label="Destacar"></span></td>
+        <td class="yX xY">
+          <div class="yW">
+            <span class="yP">Banco Nación</span>
+          </div>
+        </td>
+        <td class="xY a4W">
+          <div class="y6">
+            <span class="bog">Verificación de tu clave de home banking</span>
+            <span class="y2">Ingresá en el enlace para no perder el acceso a tu cuenta.</span>
+          </div>
+        </td>
+        <td class="xW xY"><span title="mar, 5 ago 2026, 19:03">5 ago</span></td>
+      </tr>
+
+      <tr class="zA yO" role="row" data-thread-id="thread-f:1809331592841520004">
+        <td class="PF xY"><div role="checkbox" aria-label="Seleccionar"></div></td>
+        <td class="apU xY"><span class="T-KT" role="button" aria-label="Destacar"></span></td>
+        <td class="yX xY">
+          <div class="yW">
+            <span class="zF" email="rrhh@estudiocontablesc.com.ar" name="Estudio Contable SC">Estudio Contable SC</span>
+          </div>
+        </td>
+        <td class="xY a4W">
+          <div class="y6">
+            <span class="XYZ7">Recordatorio de la reunión del jueves</span>
+          </div>
+        </td>
+        <td class="xW xY"><span title="lun, 4 ago 2026, 11:20">4 ago</span></td>
+      </tr>
+
+      <!-- Fila 5: la estructura del Gmail REAL (calibrada en octubre de 2026).
+           El tr no trae ningun id -solo un id interno del framework, ":27",
+           que no identifica al correo-, y los ids del mensaje y del hilo
+           cuelgan de un span hijo. Es el caso mas comun de todos: en la
+           bandeja medida, las cincuenta filas eran asi. -->
+      <tr class="zA zE" id=":27" role="row" aria-labelledby=":27-subject">
+        <td class="PF xY"><div role="checkbox" aria-label="Seleccionar"></div></td>
+        <td class="apU xY"><span class="T-KT" role="button" aria-label="Destacar"></span></td>
+        <td class="yX xY">
+          <div class="yW">
+            <span class="zF" email="soporte@mesadeayuda.com.ar" name="Mesa de Ayuda">Mesa de Ayuda</span>
+          </div>
+        </td>
+        <td class="xY a4W">
+          <div class="y6">
+            <span class="bog">Tu ticket #4821 fue actualizado</span>
+            <span class="y2"> - Un agente respondió tu consulta sobre la factura.</span>
+          </div>
+          <span data-thread-id="#thread-f:1809331592841520006"
+                data-legacy-thread-id="18d4f0a1b2c30006"
+                data-legacy-last-message-id="18d4f0a1b2c30006ff"
+                data-legacy-last-non-draft-message-id="18d4f0a1b2c30006ff"></span>
+        </td>
+        <td class="xW xY"><span title="vie, 24 oct 2026, 15:52">15:52</span></td>
+      </tr>
+
+      <tr class="zA" role="row">
+        <td class="Wg" colspan="5"><span class="Wn">Anteriores</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
